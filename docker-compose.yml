@@ -1,16 +1,18 @@
-# This is  sample docker-compose file. 
-# Do not forget to adapt it to your use case, especially the extensions (loading an non configured extensions will result in unexpected behaviour!)
+# Sample docker-compose.yaml for Guacamole 1.6.0 with H.264 codec support and PostgreSQL 17
+# Adapt extensions and volume paths to your environment before starting.
 
 services:
-    guacamole:
-        image: abesnier/guacamole
-        restart: always
-        container_name: guacamole
-        environment:
-            - TZ=Europe/Paris
-            - EXTENSIONS=auth-totp, history-recording-storage
-            - GUACD_LOG_LEVEL=info
-        volumes:
-            - "/my/guacamole/config:/config"
-        ports:
-            - "8080:8080"
+  guacamole:
+    image: ghcr.io/val3nt33n/docker-guacamole:1.6.0-h264-pg17
+    # Or build directly from GitHub:
+    # build: https://github.com/val3nt33n/docker-guacamole.git#master
+    restart: unless-stopped
+    container_name: guacamole
+    environment:
+      - TZ=UTC
+      - GUACD_LOG_LEVEL=info
+      # - EXTENSIONS=auth-totp,history-recording-storage
+    volumes:
+      - "./config:/config"
+    ports:
+      - "8080:8080"

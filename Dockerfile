@@ -320,6 +320,9 @@ ENV GUACAMOLE_HOME=/config/guacamole \
 COPY root_upgrade /
 RUN chmod +x /etc/cont-init.d/* /etc/services.d/*/run
 
+LABEL org.opencontainers.image.source="https://github.com/val3nt33n/docker-guacamole" \
+  org.opencontainers.image.description="Apache Guacamole 1.6.0 with H.264 RDP codec support (FreeRDP 2.11.8/FFmpeg) and PostgreSQL 17"
+
 WORKDIR /config
 
 EXPOSE 8080
